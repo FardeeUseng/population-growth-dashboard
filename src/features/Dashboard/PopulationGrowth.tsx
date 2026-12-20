@@ -1,6 +1,10 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
+import { RangePickerProps } from "antd/es/date-picker";
+
+import type { PopulationGrowthItem } from "./population-growth.type";
+
 // antd
 import {
   TableOutlined,
@@ -10,13 +14,12 @@ import {
 import { Select, DatePicker } from "antd";
 // components
 import DashboardTable from "./DashboardTable";
+import PopulationChart from "./DashboardChart";
 import { RadioButton, RadioGroup } from "@/components/Radio";
 // other
 import { indicators as indicatorOptions } from "@/constants/indicator";
-import { RangePickerProps } from "antd/es/date-picker";
+
 import dayjs from "dayjs";
-import PopulationChart from "./DashboardChart";
-import { PopulationGrowthItem } from "./population-growth.type";
 
 type Props = {
   data: PopulationGrowthItem[];

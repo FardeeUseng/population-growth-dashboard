@@ -4,15 +4,17 @@ import {
   Line,
   XAxis,
   YAxis,
+  Brush,
   Tooltip,
   LineChart,
   CartesianGrid,
   ResponsiveContainer,
-  Brush,
 } from "recharts"; // หรือ interface ที่คุณใช้
-import { formatNumber } from "@/utils/formatNumber";
 import { useEffect, useState } from "react";
-import { PopulationGrowthItem } from "./population-growth.type";
+
+import { formatNumber } from "@/utils/formatNumber";
+
+import type { PopulationGrowthItem } from "./population-growth.type";
 
 interface Props {
   data: PopulationGrowthItem[];
@@ -53,6 +55,7 @@ export default function PopulationChart({ data }: Props) {
       const yearData = items.find((i) => i.date === year);
       if (yearData) entry[countryCode] = yearData.value;
     });
+
     return entry;
   });
 
@@ -101,7 +104,10 @@ function CustomLegend({
 
   useEffect(() => setIsClient(true), []);
 
-  if (!isClient) return null;
+  if (!isClient) {
+    return null;
+  }
+
   return (
     <div className="flex flex-wrap gap-4 justify-center">
       {Object.entries(countryMap).map(([code, name]) => {

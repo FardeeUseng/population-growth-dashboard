@@ -1,11 +1,13 @@
 "use client";
 
 import { Col, Row } from "antd";
-import DashboardFilter from "./DashboardFilter";
-import PopulationGrowth from "./PopulationGrowth";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { PopulationGrowthItem } from "./population-growth.type";
+
+import type { PopulationGrowthItem } from "./population-growth.type";
+
+import DashboardFilter from "./DashboardFilter";
+import PopulationGrowth from "./PopulationGrowth";
 
 type Props = {
   initialData: PopulationGrowthItem[];
@@ -31,8 +33,10 @@ export default function PopulationGrowthDashboard({ initialData }: Props) {
         country: country,
         region: region,
       });
+
       const res = await fetch(`/api/population?${params.toString()}`);
       const result = await res.json();
+
       setData(result);
     };
 

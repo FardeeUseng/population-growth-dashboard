@@ -1,26 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { AntdRegistry } from "@ant-design/nextjs-registry";
-import "@ant-design/v5-patch-for-react-19";
-import AntdConfigProvider from "@/provider/AntdConfigProvider";
-import MainLayout from "@/layouts/MainLayout";
-import Favicon from "./favicon.ico"
+import { IBM_Plex_Sans_Thai, Inter, JetBrains_Mono } from "next/font/google";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+import "./globals.css";
+
+import { cn } from "@/utils/cn";
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ibmPlexSansThai = IBM_Plex_Sans_Thai({
+  variable: "--font-thai",
+  subsets: ["thai"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Population Growth Dashboard",
-  description: "Interactive world population growth visualization",
-  icons: [{ rel: "icon", url: Favicon.src }],
+  title: "POPULATION LABS — Global Population Growth Dashboard",
+  description:
+    "Interactive dark-mode global population growth dashboard powered by World Bank and ISO country metadata (1960–2024).",
 };
 
 export default function RootLayout({
@@ -29,15 +36,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={cn(
+          inter.variable,
+          ibmPlexSansThai.variable,
+          jetbrainsMono.variable,
+          "font-sans antialiased bg-[#0B1120] text-slate-100",
+          "selection:bg-cyan-500/30 selection:text-cyan-100",
+        )}
       >
-        <AntdRegistry>
-          <AntdConfigProvider>
-            <MainLayout>{children}</MainLayout>
-          </AntdConfigProvider>
-        </AntdRegistry>
+        {children}
       </body>
     </html>
   );

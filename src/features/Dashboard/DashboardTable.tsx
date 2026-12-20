@@ -1,11 +1,13 @@
-"use client"
+"use client";
 
 import { useMemo } from "react";
 import { Table } from "antd";
+
 import type { TableProps } from "antd";
-import { enrichPopulationData } from "@/utils/enrichPopulation";
+import type { PopulationGrowthItem } from "./population-growth.type";
+
 import { formatNumber } from "@/utils/formatNumber";
-import { PopulationGrowthItem } from "./population-growth.type";
+import { enrichPopulationData } from "@/utils/enrichPopulation";
 
 type Props = {
   data: PopulationGrowthItem[];
@@ -42,14 +44,20 @@ const columns: TableProps<PopulationGrowthItem>["columns"] = [
     align: "center",
     render: (text: string) => {
       const num = parseFloat(text);
-      const color = isNaN(num)
-        ? "default"
-        : num > 0
-        ? "green"
-        : num < 0
-        ? "red"
-        : "gray";
-      return <span style={{ color }}>{text}</span>;
+
+      const color = () => {
+        if (isNaN(num)) {
+          return "default";
+        }
+
+        if (num > 0) {
+          return "red";
+        }
+
+        return "gray";
+      };
+
+      return <span style={{ color: color() }}>{text}</span>;
     },
   },
   {
@@ -68,21 +76,31 @@ const columns: TableProps<PopulationGrowthItem>["columns"] = [
     width: 100,
     align: "center",
     render: (rank: number) => {
-      const color =
-        rank === 1
-          ? "gold"
-          : rank === 2
-          ? "silver"
-          : rank === 3
-          ? "#cd7f32" // bronze
-          : "gray";
-      return <span style={{ color }}>{rank}</span>;
+      const color = () => {
+        if (rank === 1) {
+          return "gold";
+        }
+
+        if (rank === 2) {
+          return "silver";
+        }
+
+        if (rank === 3) {
+          return "#cd7f32"; // bronze
+        }
+
+        return "gray";
+      };
+
+      return <span style={{ color: color() }}>{rank}</span>;
     },
   },
 ];
 
 export default function DashboardTable({ data }: Props) {
-  const enrichedData = useMemo(() => enrichPopulationData(data), [data]);
+  const enrichedData = useMemo(() => {
+    return enrichPopulationData(data);
+  }, [data]);
 
   return (
     <Table<PopulationGrowthItem>

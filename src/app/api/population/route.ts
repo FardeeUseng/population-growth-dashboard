@@ -1,15 +1,47 @@
-export async function GET(request: Request) {
+import { NextResponse } from "next/server";
+
+import { getPopulationDataset } from "@/lib/api/populationService";
+
+export const revalidate = 86400;
+
+export async function GET(request: Request): Promise<Response> {
   const { searchParams } = new URL(request.url);
-  const indicator = searchParams.get("indicator") || "SP.POP.TOTL"; // ✅ fallback ค่า default
-  const start = searchParams.get("start") || "2010";
-  const end = searchParams.get("end") || "2022";
-  const region = searchParams.get("region") || "WLD";
-  const contries = (searchParams.get("country") || "").replaceAll(",", ";");
+  const yearParam = searchParams.get("year");
+  const refreshParam = searchParams.get("refresh");
+  const forceRefresh = refreshParam === "1" || refreshParam === "true";
 
-  const res = await fetch(
-    `https://api.worldbank.org/v2/country/${contries}/indicator/${indicator}?format=json&region=${region}&date=${start}:${end}&per_page=1000`
-  );
-  const data = await res.json();
+  const dataset = await getPopulationDataset(forceRefresh);
 
-  return Response.json(data[1]);
+  if (yearParam) {
+    const parsedYear = Number.parseInt(yearParam, 10);
+    if (!Number.isFinite(parsedYear)) {
+      return NextResponse.json(
+        { error: "Invalid year parameter" },
+        { status: 400 },
+      );
+    }
+
+    const yearRecords = dataset.recordsByYear[String(parsedYear)] ?? [];
+    return NextResponse.json(
+      {
+        source: dataset.source,
+        updatedAt: dataset.updatedAt,
+        warning: dataset.warning,
+        year: parsedYear,
+        records: yearRecords,
+      },
+      {
+        headers: {
+          "Cache-Control":
+            "public, s-maxage=86400, stale-while-revalidate=604800",
+        },
+      },
+    );
+  }
+
+  return NextResponse.json(dataset, {
+    headers: {
+      "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+    },
+  });
 }

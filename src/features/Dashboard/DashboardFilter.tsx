@@ -32,9 +32,11 @@ export default function DashboardFilter() {
       const params = new URLSearchParams({
         region: region,
       });
+
       const res = await fetch(`/api/country?${params.toString()}`);
       const result = await res.json();
-      console.log("result", result)
+
+      console.log("result", result);
       setCountryList(result);
     };
 
@@ -48,6 +50,7 @@ export default function DashboardFilter() {
           .toLowerCase()
           .includes(debounceSearching.toLowerCase());
       }
+
       return true;
     });
   }, [debounceSearching, countryList]);
@@ -61,6 +64,7 @@ export default function DashboardFilter() {
         params.delete(key);
       }
     });
+
     router.replace(`?${params.toString()}`, { scroll: false });
   };
 
@@ -69,7 +73,9 @@ export default function DashboardFilter() {
       <div>
         <h1 className="text-xl font-semibold mb-4">Search Country</h1>
         <InputText
-          onChange={(e) => setSearching(e.target.value)}
+          onChange={(e) => {
+            setSearching(e.target.value);
+          }}
           placeholder="Search Country"
           suffix={<SearchOutlined />}
         />
