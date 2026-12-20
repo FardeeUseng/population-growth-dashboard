@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState } from "react";
 
 import { cn } from "@/utils/cn";
@@ -36,16 +37,20 @@ export default function CountryFlag({
   }
 
   return (
-    <img
+    <Image
       src={src}
       alt={`${name} flag`}
+      width={24}
+      height={16}
+      unoptimized
       loading="lazy"
       decoding="async"
       onError={() => {
         setFailed(true);
       }}
       className={cn(
-        "w-5 h-3.5 inline-block shrink-0 rounded-[2px] object-cover ring-1 ring-white/10",
+        "w-5 h-3.5 inline-block shrink-0 rounded-[2px]",
+        "object-cover ring-1 ring-white/10",
         className,
       )}
     />
